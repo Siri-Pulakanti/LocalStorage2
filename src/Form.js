@@ -1,12 +1,26 @@
-import React from "react";
+import React, { useState } from "react";
 
-function Form({ task, setTask }) {
+function Form({ tasks, setTasks }) {
+  const [taskInput, setTaskInput] = useState("");
+
   function handleTaskChange(e) {
-    setTask(e.target.value);
+    setTaskInput(e.target.value);
   }
+
+  function handleSave() {
+    if (taskInput.trim() !== "") {
+      const newTask = { id: Date.now(), text: taskInput };
+      const updatedTasks = [...tasks, newTask];
+      setTasks(updatedTasks);
+      localStorage.setItem("todo", JSON.stringify(updatedTasks));
+      setTaskInput(""); // clear input
+    }
+  }
+
   return (
     <div>
-      <input type="text" value={task} onChange={(e) => handleTaskChange(e)} />
+      <input type="text" value={taskInput} onChange={handleTaskChange} />
+      <button onClick={handleSave}>Save</button>
     </div>
   );
 }
